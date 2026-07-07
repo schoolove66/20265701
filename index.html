@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>미세먼지 막아랏! 👃</title>
+  <!-- SEO Tags -->
+  <meta name="description" content="코 속 침투하는 미세먼지로부터 호흡기관을 지키는 타이밍 액션 게임!">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Gamja+Flower&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Audio Toggle Switch -->
+  <button id="sound-toggle-btn" class="icon-btn" aria-label="음향 토글">
+    <svg id="sound-on-icon" viewBox="0 0 24 24" width="24" height="24">
+      <path fill="currentColor" d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18.07,19.86 21,16.28 21,12C21,7.72 18.07,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
+    </svg>
+    <svg id="sound-off-icon" viewBox="0 0 24 24" width="24" height="24" class="hidden">
+      <path fill="currentColor" d="M12,4L9.91,6.09L12,8.18M4.27,3L3,4.27L7.73,9H3V15H7L12,20V13.27L16.25,17.53C15.58,18.04 14.83,18.44 14,18.7V20.76C15.38,20.44 16.63,19.78 17.68,18.95L20.73,22L22,20.73L4.27,3M19,12C19,12.78 18.87,13.5 18.66,14.21L20.2,15.75C20.72,14.6 21,13.33 21,12C21,7.72 18.07,4.14 14,3.23V5.29C16.89,6.15 19,8.83 19,12M14,7.97V11.03L16.15,13.18C16.37,12.8 16.5,12.42 16.5,12C16.5,10.23 15.5,8.71 14,7.97Z" />
+    </svg>
+  </button>
+
+  <div id="app-container">
+
+    <!-- SCREEN 1: LOBBY / CUSTOMIZER -->
+    <main id="lobby-screen" class="screen active">
+      <div class="glass-card panel">
+        <h1 class="game-title">👃 미세먼지 막아랏! 🦠</h1>
+        <p class="subtitle">타이밍에 맞춰 코털을 움직여 유해 미세먼지를 걸러내세요!</p>
+
+        <div class="customizer-container">
+          <!-- Live Preview Canvas -->
+          <div class="preview-box">
+            <canvas id="preview-canvas" width="200" height="220"></canvas>
+            <div class="preview-label">나의 코털 아바타</div>
+          </div>
+
+          <!-- Customizer Controls -->
+          <div class="customizer-options">
+            <div class="input-group">
+              <label for="player-name">코털 이름</label>
+              <input type="text" id="player-name" maxlength="8" value="슈퍼코털" placeholder="이름을 입력하세요">
+            </div>
+
+            <!-- Nose Hair Type Options -->
+            <div class="option-group">
+              <span class="option-label">코털 종류</span>
+              <div class="select-picker" id="type-picker">
+                <button class="select-btn active" data-value="coteol">👃 코오터얼</button>
+                <button class="select-btn" data-value="kuteol">〰️ 쿠털</button>
+                <button class="select-btn" data-value="kyoteol">✨ 쿄텰</button>
+                <button class="select-btn" data-value="gongteo">🌀 ꥪᆒퟤ털</button>
+                <button class="select-btn" data-value="gongteo2">⚡ ꥫᆒퟴ털</button>
+              </div>
+            </div>
+
+            <!-- Nose Hair Color Options -->
+            <div class="option-group">
+              <span class="option-label">코털 색상</span>
+              <div class="color-picker">
+                <button class="color-btn active" data-color="#1e293b" style="background-color: #1e293b;" aria-label="숯색"></button>
+                <button class="color-btn" data-color="#7c2d12" style="background-color: #7c2d12;" aria-label="갈색"></button>
+                <button class="color-btn" data-color="#065f46" style="background-color: #065f46;" aria-label="초록"></button>
+                <button class="color-btn" data-color="#1e3a8a" style="background-color: #1e3a8a;" aria-label="파랑"></button>
+                <button class="color-btn" data-color="#831843" style="background-color: #831843;" aria-label="진분홍"></button>
+              </div>
+            </div>
+
+            <!-- Game Time Options -->
+            <div class="option-group">
+              <span class="option-label">제한 시간 선택</span>
+              <div class="select-picker" id="time-picker">
+                <button class="select-btn" data-value="30">⏱️ 30초</button>
+                <button class="select-btn active" data-value="60">⏱️ 60초</button>
+                <button class="select-btn" data-value="90">⏱️ 90초</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instructions -->
+        <section class="game-instructions">
+          <h3>🎮 게임 규칙</h3>
+          <ul>
+            <li><strong>🕹️ 조작 방식:</strong> 화면 터치/드래그 또는 마우스 이동으로 코털을 <strong>상하</strong>로 부드럽게 조작합니다. (키보드 <code>W</code>/<code>S</code> 또는 <code>▲</code>/<code>▼</code> 도 가능)</li>
+            <li>🟡 <strong>노란 미세먼지:</strong> 막아내면 <span class="score-plus">+2점</span> / 놓치면 <span class="score-minus">-2점</span></li>
+            <li>🔴 <strong>빨간 미세먼지:</strong> 막아내면 <span class="score-plus">+5점</span> / 놓치면 <span class="score-minus">-5점</span></li>
+            <li>🟦 <strong>산소 (네모):</strong> 획득 시 코털의 세로 길이가 늘어납니다!</li>
+            <li>💀 <strong>게임 종료:</strong> 점수가 <strong>0점</strong>이 되면 코가 썩어 즉시 게임 오버!</li>
+          </ul>
+        </section>
+
+        <button id="start-game-btn" class="primary-btn">게임 시작 🚀</button>
+      </div>
+    </main>
+
+    <!-- SCREEN 2: GAMEPLAY -->
+    <div id="game-screen" class="screen">
+      <!-- HUD Dashboard -->
+      <header id="game-hud">
+        <div class="hud-item player-info">
+          <span id="hud-name">슈퍼코털</span>
+        </div>
+
+        <div class="hud-item score-container">
+          <span class="hud-label">점수</span>
+          <span id="score-text">30</span>
+        </div>
+
+        <div class="hud-item timer-container">
+          <span class="hud-label">남은 시간</span>
+          <span id="timer-text">01:00</span>
+        </div>
+
+        <div class="hud-item hp-container">
+          <span class="hud-label">코 건강</span>
+          <div class="hp-bar-outer">
+            <div id="hp-bar-inner" style="width: 100%;"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Canvas Box -->
+      <div id="canvas-wrapper">
+        <canvas id="game-canvas"></canvas>
+      </div>
+
+      <!-- Controls Guidance -->
+      <footer id="control-guide">
+        드래그/마우스 이동 또는 키보드(W/S, 화살표키)로 코털을 위아래로 움직이세요!
+      </footer>
+    </div>
+
+    <!-- SCREEN 3: GAME OVER (0 Points) -->
+    <div id="game-over-screen" class="screen modal-screen">
+      <div class="glass-card modal-panel error-border">
+        <div class="icon-header">👃🤢💀</div>
+        <h2 class="modal-title game-over-title">코 정지 / 부패!</h2>
+        <p class="modal-subtitle">미세먼지를 막지 못해 코가 썩어버렸습니다...</p>
+
+        <div class="game-results">
+          <div class="result-row">
+            <span>최종 획득 점수</span>
+            <strong id="result-over-score">0 점</strong>
+          </div>
+          <div class="result-row">
+            <span>막아낸 미세먼지</span>
+            <strong id="result-over-dust-count">0 개</strong>
+          </div>
+          <div class="result-row">
+            <span>먹은 산소(네모)</span>
+            <strong id="result-over-oxygen-count">0 개</strong>
+          </div>
+        </div>
+
+        <div class="health-message">
+          <p>⚠️ 소중한 코털을 빼지 말아요!!!!!! ⚠️</p>
+        </div>
+
+        <button id="retry-btn-over" class="primary-btn retry-btn">다시 도전하기 🔄</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: VICTORY / END OF TIME -->
+    <div id="victory-screen" class="screen modal-screen">
+      <div class="glass-card modal-panel success-border">
+        <div id="victory-lung-icon" class="icon-header">🫁✨💖</div>
+        <h2 id="victory-headline" class="modal-title victory-title">폐가 건강한 모습</h2>
+        <p id="victory-subline" class="modal-subtitle">훌륭합니다! 미세먼지를 완벽히 필터링했습니다!</p>
+
+        <div class="game-results">
+          <div class="result-row">
+            <span>최종 점수</span>
+            <strong id="result-win-score">120 점</strong>
+          </div>
+          <div class="result-row">
+            <span>막아낸 미세먼지</span>
+            <strong id="result-win-dust-count">0 개</strong>
+          </div>
+          <div class="result-row">
+            <span>먹은 산소(네모)</span>
+            <strong id="result-win-oxygen-count">0 개</strong>
+          </div>
+        </div>
+
+        <div class="health-message">
+          <p>💖 소중한 코털을 빼지 말아요!!!!!! 💖</p>
+        </div>
+
+        <button id="retry-btn-win" class="primary-btn retry-btn success-btn">로비로 돌아가기 🏠</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
